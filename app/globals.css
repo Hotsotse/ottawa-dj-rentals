@@ -1,0 +1,33 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-white antialiased}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.btn{@apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-ice}
+.btn-p{@apply btn bg-volt text-white hover:bg-ice hover:text-ink}
+.btn-s{@apply btn border border-line hover:border-ice}
+.wrap{@apply mx-auto max-w-6xl px-5}
+.sec{@apply py-16 md:py-24}
+.h1{@apply font-display text-5xl uppercase leading-[.95] tracking-tight md:text-7xl}
+.h2{@apply font-display text-3xl uppercase tracking-tight md:text-5xl}
+.card{@apply rounded-2xl border border-line bg-coal p-6 transition hover:border-volt}
+.ph{@apply flex items-center justify-center bg-gradient-to-br from-coal via-[#1c1633] to-[#0d2a36] text-center text-sm text-white/50}
+.field{@apply w-full rounded-lg border border-line bg-ink px-3 py-2.5 focus:border-ice focus:outline-none}
+.hero-section{background:radial-gradient(ellipse at 70% 40%,rgba(124,92,255,.16),transparent 40%),linear-gradient(180deg,#0d0d15,#0a0a0f)}
+.hero-photo img{animation:slow-zoom 18s ease-in-out infinite alternate}
+.gallery-tile{@apply overflow-hidden rounded-2xl border border-line bg-coal text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-ice}
+.lightbox-control{@apply flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/50 text-2xl text-white transition hover:bg-volt focus-visible:outline focus-visible:outline-2 focus-visible:outline-ice}
+.menu-toggle{@apply inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-sm hover:border-ice focus-visible:outline focus-visible:outline-2 focus-visible:outline-ice}
+.menu-icon{@apply flex w-4 flex-col gap-1}
+.menu-icon i{@apply block h-0.5 w-4 bg-white transition-transform}
+.menu-icon.is-open i:first-child{transform:translateY(3px) rotate(45deg)}
+.menu-icon.is-open i:last-child{transform:translateY(-3px) rotate(-45deg)}
+.mobile-panel{@apply absolute inset-x-0 top-full border-b border-line bg-ink/95 px-5 py-3 shadow-2xl backdrop-blur}
+.mobile-link{@apply block rounded-lg px-3 py-3 text-white/80 transition hover:bg-coal hover:text-ice}
+.mobile-link[aria-current="page"]{@apply bg-coal text-ice}
+.event-card{@apply transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-volt/10}
+@keyframes slow-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes fade-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.mobile-link{animation:fade-rise .35s ease-out both}
+@media (prefers-reduced-motion:no-preference){main>section{animation:fade-rise .65s ease-out both}}
+@media (max-width:639px){.mobile-book{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-photo img{animation:none}}
