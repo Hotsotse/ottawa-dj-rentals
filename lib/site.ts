@@ -50,7 +50,7 @@ export const AREAS = [
 {slug:"kemptville",name:"Kemptville",p:"Planning a party or reception in Kemptville? We build a music plan around your guests and event timeline, then tailor the equipment and travel to your venue."},
 ];
 export const OTHER_AREAS = AREAS.filter(a => !["kanata", "orleans", "barrhaven", "gatineau"].includes(a.slug)).map(a => a.name);
-export const DJS = [{slug:"dj-warner",name:"DJ Warner",role:"Lead event DJ",genres:"[Genres to confirm]",specialties:"Weddings, corporate events, private parties [to confirm]",style:"[Performance style to confirm]",bio:"[Biography placeholder. Replace with DJ Warner's real story, experience and approach.]"}];
+export const DJS = [{slug:"dj-warner",name:"DJ Warner",photo:"/dj-warner.jpg",role:"Lead event DJ",genres:"[Genres to confirm]",specialties:"Weddings, corporate events, private parties [to confirm]",style:"[Performance style to confirm]",bio:"[Biography placeholder. Replace with DJ Warner's real story, experience and approach.]"}];
 export const FAQS: [string,string][] = [
 ["How much does it cost to rent a DJ in Ottawa?","Pricing depends on event length, equipment, lighting, MC services, travel and date. Send a quote request and we will reply with a personalized price."],
 ["How do I hire a DJ for an event?","Fill out the quote form with your date, venue and event details. We confirm availability, send a quote and lock in your date once you accept."],

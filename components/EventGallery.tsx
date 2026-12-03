@@ -12,8 +12,8 @@ const photos = [
     alt: "Crowd at a concert",
   },
   {
-    src: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=85",
-    alt: "Concert lights over a crowd",
+    src: "/1000014303.jpg",
+    alt: "A DJ performing under red laser lights at a live event",
   },
   {
     src: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1400&q=85",

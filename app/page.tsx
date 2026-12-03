@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { EVENTS, DJS, AREAS, FAQS, SITE } from "@/lib/site";
-import { Ph, Cta, Faq } from "@/components/ui";
+import { Cta, Faq } from "@/components/ui";
 import EventGallery from "@/components/EventGallery";
 const WHY = [["Crowd reading", "A DJ watches the floor and adjusts in real time. A playlist can't."], ["Professional mixing", "Smooth transitions keep the energy up between songs."], ["Custom music plans", "Must-plays, do-not-plays and moments planned in advance."], ["MC services", "Clear announcements and introductions, where available."], ["Sound and lighting", "Equipment sized to your venue and guest count."], ["Reliable coordination", "One point of contact, clear timelines, no surprises."]];
 const STEPS = ["Tell us about your event", "Choose your DJ or let us recommend one", "Receive a personalized quote", "Confirm your booking", "Enjoy your event"];
@@ -20,7 +20,7 @@ export default function Home() {
         </div>
       </div>
     </div></section>
-    <section className="sec border-t border-line"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label="DJ Warner portrait placeholder" className="h-96" />
+    <section className="sec border-t border-line"><div className="wrap grid items-center gap-10 md:grid-cols-2"><img src="/dj-warner.jpg" alt="DJ Warner performing for a crowd at a live event" loading="lazy" className="h-96 w-full rounded-2xl object-cover object-[75%_35%]" />
       <div><h2 className="h2">Meet {w.name}</h2><p className="mt-4 text-white/75">{w.bio}</p><p className="mt-3 text-sm text-white/60">Genres: {w.genres}. Specialties: {w.specialties}.</p>
         <div className="mt-6 flex gap-3"><Link href="/contact" className="btn-p">Check availability</Link><Link href={`/djs/${w.slug}`} className="btn-s">View profile</Link></div></div></div></section>
     <section className="sec bg-coal"><div className="wrap"><h2 className="h2">DJ for hire in Ottawa, for every event</h2>
