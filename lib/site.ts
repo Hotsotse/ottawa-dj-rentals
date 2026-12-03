@@ -66,3 +66,4 @@ export const PACKAGES = [
 {n:"Essential DJ",items:["Professional DJ","Music selection","Basic sound setup","Event-specific planning"]},
 {n:"Premium DJ",items:["Professional DJ","Enhanced sound setup","Lighting options","Customized music planning"]},
 {n:"Complete Event Entertainment",items:["DJ services","Premium sound","Enhanced lighting","MC services (where available)","Additional production options"]}];
+export const FOUNDER = {name:"Alex",role:"Creator of Ottawa DJ Rentals",story:["[Alex's story to confirm: how and why Ottawa DJ Rentals started.]","[Alex's background, experience and approach to events to confirm.]"]};

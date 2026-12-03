@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import MobileNav from "@/components/MobileNav";
-const NAV: [string, string][] = [["DJs", "/djs"], ["Events", "/events"], ["Services", "/services"], ["Pricing", "/pricing"], ["Areas", "/areas"], ["About", "/about"], ["Contact", "/contact"]];
+const NAV: [string, string][] = [["DJs", "/djs"], ["Events", "/events"], ["Services & Pricing", "/services"], ["Areas", "/areas"], ["About", "/about"], ["Contact", "/contact"]];
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">

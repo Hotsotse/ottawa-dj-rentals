@@ -1,0 +1,242 @@
+diff --git a/app/about/page.tsx b/app/about/page.tsx
+index a3ef413..1b17434 100644
+--- a/app/about/page.tsx
++++ b/app/about/page.tsx
+@@ -1,8 +1,20 @@
+-import { SITE } from "@/lib/site";
+-import { Crumbs, Cta } from "@/components/ui";
+-export const metadata = { title: { absolute: "About Ottawa DJ Rentals" }, description: "Learn about our Ottawa DJ booking company and how we match professional DJs to weddings, corporate events and private parties.", alternates: { canonical: "/about" } };
++import Link from "next/link";
++import { SITE, FOUNDER } from "@/lib/site";
++import { Crumbs, Cta, Ph } from "@/components/ui";
++export const metadata = { title: { absolute: "About Ottawa DJ Rentals" }, description: "Learn about our Ottawa DJ booking company, meet its creator Alex, and see how we match professional DJs to weddings, corporate events and private parties.", alternates: { canonical: "/about" } };
++const VALUES = [["Clear communication", "One point of contact, clear timelines and no surprises, from your first message to the last song."], ["Careful music planning", "Must-plays, do-not-plays and key moments are planned in advance."], ["Dependable equipment", "Sound and lighting sized to your venue and guest count."], ["The right DJ for the room", "Choose your DJ or let us recommend one that fits your event."]];
+ export default function Page() {
+-  return (<><Crumbs items={[["About", "/about"]]} /><section className="sec"><div className="wrap max-w-3xl"><h1 className="h1">About {SITE.name}</h1>
+-    <p className="mt-5 text-white/75">We help Ottawa-area hosts and event planners find the right DJ. Instead of searching one DJ at a time, you tell us about your event and we match it with a professional who fits your crowd, venue and style.</p>
+-    <p className="mt-4 text-white/75">Our approach is simple: clear communication, careful music planning and dependable equipment. [Add the company story, founding details and credentials here once confirmed.]</p></div></section><Cta /></>);
++  return (<><Crumbs items={[["About", "/about"]]} />
++    <section className="sec"><div className="wrap max-w-3xl"><h1 className="h1">About {SITE.name}</h1>
++      <p className="mt-5 text-lg text-white/75">We help Ottawa-area hosts and event planners find the right DJ. Instead of searching one DJ at a time, you tell us about your event and we match it with a professional who fits your crowd, venue and style.</p></div></section>
++    <section className="sec bg-coal"><div className="wrap max-w-3xl"><h2 className="h2">Our story</h2>
++      <p className="mt-5 text-white/75">Planning an event means making a lot of decisions, and choosing the music shouldn't be the stressful one. Our approach is simple: you share your date, venue and the kind of night you want, and we take care of matching you with the right DJ and planning the details.</p>
++      <p className="mt-4 text-white/75">[Add the founding story here once confirmed: when and why Ottawa DJ Rentals started.]</p></div></section>
++    <section className="sec"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label={`${FOUNDER.name} portrait placeholder`} className="h-96" />
++      <div><p className="text-sm font-semibold uppercase tracking-[.2em] text-ice">{FOUNDER.role}</p><h2 className="h2 mt-3">Meet {FOUNDER.name}</h2>
++        {FOUNDER.story.map(p => <p key={p} className="mt-4 text-white/75">{p}</p>)}
++        <div className="mt-6 flex flex-wrap gap-3"><Link href="/contact" className="btn-p">Talk to us about your event</Link><Link href="/djs" className="btn-s">Meet our DJs</Link></div></div></div></section>
++    <section className="sec bg-coal"><div className="wrap"><h2 className="h2">How we work</h2>
++      <div className="mt-10 grid gap-5 md:grid-cols-2">{VALUES.map(([h, p]) => <div key={h} className="card"><h3 className="font-semibold">{h}</h3><p className="mt-2 text-white/70">{p}</p></div>)}</div></div></section>
++    <Cta /></>);
+ }
+diff --git a/app/areas/[slug]/page.tsx b/app/areas/[slug]/page.tsx
+index 18dd161..4638158 100644
+--- a/app/areas/[slug]/page.tsx
++++ b/app/areas/[slug]/page.tsx
+@@ -21,5 +21,5 @@ export default async function Page({ params }: Props) {
+     <p className="mt-4 text-white/75">Every event includes music planning, sound setup and clear communication before the day. Request a quote with your {a.name} venue and date.</p>
+     <Link href="/contact" className="btn-p mt-8">Get a free quote</Link>
+     <h2 className="h2 mt-12">Popular events</h2><div className="mt-5 flex flex-wrap gap-3">{EVENTS.map(e => <Link key={e.slug} href={`/events/${e.slug}`} className="btn-s">{e.name}</Link>)}</div>
+-    <h2 className="h2 mt-12">Also serving</h2><div className="mt-5 flex flex-wrap gap-3">{others.map(o => <Link key={o.slug} href={`/areas/${o.slug}`} className="btn-s">DJ {o.name}</Link>)}</div></div></section><Cta /></>);
++    <h2 className="h2 mt-12">Also serving</h2><div className="mt-5 flex flex-wrap gap-3">{others.map(o => <Link key={o.slug} href={`/areas/${o.slug}`} className="btn-s">{o.name}</Link>)}</div></div></section><Cta /></>);
+ }
+diff --git a/app/areas/page.tsx b/app/areas/page.tsx
+index 60836d0..beb5b0c 100644
+--- a/app/areas/page.tsx
++++ b/app/areas/page.tsx
+@@ -4,6 +4,6 @@ import { Crumbs, Cta } from "@/components/ui";
+ export const metadata = { title: { absolute: "Ottawa DJ Service Areas | Locations We Serve" }, description: "We provide DJ services across Ottawa, Kanata, Nepean, Orleans, Barrhaven, Gloucester, Stittsville, Manotick, Gatineau, Aylmer, Chelsea, Carleton Place and Kemptville.", alternates: { canonical: "/areas" } };
+ export default function Page() {
+   return (<><Crumbs items={[["Service Areas", "/areas"]]} /><section className="sec"><div className="wrap"><h1 className="h1">DJ service areas</h1><p className="mt-4 max-w-xl text-white/70">Professional DJ services throughout Ottawa and the National Capital Region.</p>
+-    <div className="mt-10 grid gap-5 md:grid-cols-2">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="card block"><h2 className="text-xl font-semibold">DJ in {a.name}</h2><p className="mt-2 text-white/70">{a.p}</p></Link>)}</div>
++    <div className="mt-10 grid gap-5 md:grid-cols-2">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="card block"><h2 className="text-xl font-semibold">{a.name}</h2><p className="mt-2 text-white/70">{a.p}</p></Link>)}</div>
+     <p className="mt-10 text-white/70">Looking for a nearby community not listed? <Link href="/contact" className="underline">Ask about your location</Link>.</p></div></section><Cta /></>);
+ }
+diff --git a/app/page.tsx b/app/page.tsx
+index 299759c..70b5744 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -20,8 +20,7 @@ export default function Home() {
+         </div>
+       </div>
+     </div></section>
+-    <section className="border-y border-line py-8"><ul className="wrap grid gap-4 text-sm text-white/80 md:grid-cols-5">{["Professional DJ services", "Music tailored to your event", "Flexible booking options", "Professional sound and lighting", "Personalized event planning"].map(t => <li key={t}>{t}</li>)}</ul></section>
+-    <section className="sec"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label="DJ Warner portrait placeholder" className="h-96" />
++    <section className="sec border-t border-line"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label="DJ Warner portrait placeholder" className="h-96" />
+       <div><h2 className="h2">Meet {w.name}</h2><p className="mt-4 text-white/75">{w.bio}</p><p className="mt-3 text-sm text-white/60">Genres: {w.genres}. Specialties: {w.specialties}.</p>
+         <div className="mt-6 flex gap-3"><Link href="/contact" className="btn-p">Check availability</Link><Link href={`/djs/${w.slug}`} className="btn-s">View profile</Link></div></div></div></section>
+     <section className="sec bg-coal"><div className="wrap"><h2 className="h2">DJ for hire in Ottawa, for every event</h2>
+@@ -37,7 +36,7 @@ export default function Home() {
+         </div>}
+     </div></section>
+     <section className="sec"><div className="wrap"><h2 className="h2">Serving Ottawa and the National Capital Region</h2><p className="mt-4 max-w-2xl text-white/70">Professional DJ services throughout Ottawa and surrounding communities.</p>
+-      <div className="mt-6 flex flex-wrap gap-3">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="btn-s">DJ {a.name}</Link>)}<Link href="/areas" className="btn-s">All areas</Link></div></div></section>
++      <div className="mt-6 flex flex-wrap gap-3">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="btn-s">{a.name}</Link>)}<Link href="/areas" className="btn-s">All areas</Link></div></div></section>
+     <section className="sec bg-coal"><div className="wrap"><h2 className="h2">Frequently asked questions</h2><div className="mt-6"><Faq items={FAQS.slice(0, 6)} schema={false} /></div><Link href="/faq" className="mt-6 inline-block underline">See all questions</Link></div></section>
+     <Cta />
+   </>);
+diff --git a/app/pricing/page.tsx b/app/pricing/page.tsx
+deleted file mode 100644
+index fb666cd..0000000
+--- a/app/pricing/page.tsx
++++ /dev/null
+@@ -1,48 +0,0 @@
+-import Link from "next/link";
+-import { PACKAGES } from "@/lib/site";
+-import { Crumbs, Cta, Faq } from "@/components/ui";
+-
+-export const metadata = {
+-  title: { absolute: "DJ Rental Pricing in Ottawa | Packages & Quotes" },
+-  description: "See what affects DJ hire pricing in Ottawa and compare service levels. Every event receives a tailored quote based on its needs.",
+-  alternates: { canonical: "/pricing" },
+-};
+-
+-const PRICE_FAQS: [string, string][] = [
+-  ["Why don't you list a fixed price?", "The right quote depends on event length, venue, date, guest count and the equipment or services you need. We confirm the total before you book."],
+-  ["What should I include when requesting a quote?", "Share your event date, venue or neighbourhood, approximate guest count, schedule and any sound, lighting or MC requirements."],
+-];
+-
+-export default function PricingPage() {
+-  return (
+-    <>
+-      <Crumbs items={[["Pricing", "/pricing"]]} />
+-      <section className="sec">
+-        <div className="wrap">
+-          <h1 className="h1">DJ pricing, made clear</h1>
+-          <p className="mt-4 max-w-2xl text-white/70">We don't publish made-up starting prices. Your quote is based on the details of your event, and we'll confirm the complete price before you decide.</p>
+-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+-            {PACKAGES.map((pack) => (
+-              <article key={pack.n} className="card">
+-                <h2 className="text-xl font-semibold">{pack.n}</h2>
+-                <ul className="mt-4 space-y-2 text-white/75">{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
+-                <p className="mt-5 border-t border-line pt-4 text-sm text-ice">Priced to your event</p>
+-              </article>
+-            ))}
+-          </div>
+-          <h2 className="h2 mt-14">What shapes your quote?</h2>
+-          <ul className="mt-6 grid gap-3 text-white/75 sm:grid-cols-2">
+-            {["Event date and booking length", "Venue location and access", "Guest count and room size", "Sound, lighting and microphone needs", "MC services and run-of-show coordination", "Travel for venues outside Ottawa"].map((item) => <li key={item} className="card !p-4">{item}</li>)}
+-          </ul>
+-          <Link href="/contact" className="btn-p mt-8">Get a personalized quote</Link>
+-          <p className="mt-5 text-sm text-white/60">Want a package overview? See <Link href="/services" className="underline">DJ services</Link>.</p>
+-          <div className="mt-16">
+-            <h2 className="h2">Pricing questions</h2>
+-            <div className="mt-5"><Faq items={PRICE_FAQS} schema={false} /></div>
+-          </div>
+-        </div>
+-      </section>
+-      <Cta />
+-    </>
+-  );
+-}
+diff --git a/app/services/page.tsx b/app/services/page.tsx
+index e7ada12..da0d455 100644
+--- a/app/services/page.tsx
++++ b/app/services/page.tsx
+@@ -1,9 +1,18 @@
+ import Link from "next/link";
+ import { PACKAGES } from "@/lib/site";
+-import { Crumbs, Cta } from "@/components/ui";
+-export const metadata = { title: { absolute: "DJ Services & Packages in Ottawa" }, description: "Compare DJ rental packages in Ottawa: essential, premium and complete event entertainment. Request a personalized quote for your event.", alternates: { canonical: "/services" } };
++import { Crumbs, Cta, Faq } from "@/components/ui";
++export const metadata = { title: { absolute: "DJ Services & Pricing in Ottawa | Packages & Quotes" }, description: "Compare DJ rental packages in Ottawa and see what shapes your price. Every event gets a personalized quote based on its needs.", alternates: { canonical: "/services" } };
++const PRICE_FAQS: [string, string][] = [
++  ["Why don't you list a fixed price?", "The right quote depends on event length, venue, date, guest count and the equipment or services you need. We confirm the total before you book."],
++  ["What should I include when requesting a quote?", "Share your event date, venue or neighbourhood, approximate guest count, schedule and any sound, lighting or MC requirements."],
++];
++const QUOTE_FACTORS = ["Event date and booking length", "Venue location and access", "Guest count and room size", "Sound, lighting and microphone needs", "MC services and run-of-show coordination", "Travel for venues outside Ottawa"];
+ export default function Page() {
+-  return (<><Crumbs items={[["Services", "/services"]]} /><section className="sec"><div className="wrap"><h1 className="h1">DJ services and packages</h1><p className="mt-4 max-w-xl text-white/70">Every event is different, so we quote each one individually. Package details below are placeholders until pricing is confirmed.</p>
+-    <div className="mt-10 grid gap-6 md:grid-cols-3">{PACKAGES.map(p => <div key={p.n} className="card"><h2 className="text-xl font-semibold">{p.n}</h2><ul className="mt-4 space-y-2 text-white/75">{p.items.map(i => <li key={i}>{i}</li>)}</ul><p className="mt-4 text-sm text-ice">Price: request a quote</p></div>)}</div>
+-    <Link href="/contact" className="btn-p mt-10">Request a custom quote</Link><p className="mt-5 text-sm text-white/60">See <Link href="/pricing" className="underline">pricing information</Link> for details about what shapes your quote.</p></div></section><Cta /></>);
++  return (<><Crumbs items={[["Services & Pricing", "/services"]]} /><section className="sec"><div className="wrap"><h1 className="h1">DJ services &amp; pricing</h1><p className="mt-4 max-w-2xl text-white/70">Every event is different, so we quote each one individually. We don't publish made-up starting prices. Your quote is based on the details of your event, and we'll confirm the complete price before you decide.</p>
++    <h2 className="h2 mt-14">DJ packages</h2>
++    <div className="mt-8 grid gap-6 md:grid-cols-3">{PACKAGES.map(p => <div key={p.n} className="card"><h3 className="text-xl font-semibold">{p.n}</h3><ul className="mt-4 space-y-2 text-white/75">{p.items.map(i => <li key={i}>{i}</li>)}</ul><p className="mt-5 border-t border-line pt-4 text-sm text-ice">Priced to your event</p></div>)}</div>
++    <h2 className="h2 mt-14">What shapes your quote?</h2>
++    <ul className="mt-6 grid gap-3 text-white/75 sm:grid-cols-2">{QUOTE_FACTORS.map(i => <li key={i} className="card !p-4">{i}</li>)}</ul>
++    <Link href="/contact" className="btn-p mt-8">Get a personalized quote</Link>
++    <div className="mt-16"><h2 className="h2">Pricing questions</h2><div className="mt-5"><Faq items={PRICE_FAQS} schema={false} /></div></div></div></section><Cta /></>);
+ }
+diff --git a/app/sitemap.ts b/app/sitemap.ts
+index d6fa9b9..54b51b8 100644
+--- a/app/sitemap.ts
++++ b/app/sitemap.ts
+@@ -1,5 +1,5 @@
+ import { SITE, EVENTS, AREAS, DJS } from "@/lib/site";
+ export default function sitemap() {
+-  const p = ["", "/djs", "/events", "/services", "/pricing", "/areas", "/about", "/contact", "/faq", ...EVENTS.map(e => `/events/${e.slug}`), ...AREAS.map(a => `/areas/${a.slug}`), ...DJS.map(d => `/djs/${d.slug}`)];
++  const p = ["", "/djs", "/events", "/services", "/areas", "/about", "/contact", "/faq", ...EVENTS.map(e => `/events/${e.slug}`), ...AREAS.map(a => `/areas/${a.slug}`), ...DJS.map(d => `/djs/${d.slug}`)];
+   return p.map(u => ({ url: SITE.url + u, lastModified: new Date() }));
+ }
+diff --git a/components/Footer.tsx b/components/Footer.tsx
+index 6e3a47a..0fbf955 100644
+--- a/components/Footer.tsx
++++ b/components/Footer.tsx
+@@ -6,8 +6,8 @@ export default function Footer() {
+       <div><p className="font-display text-lg uppercase text-white">{SITE.name}</p><p className="mt-2">{SITE.tagline}.</p>
+         {SITE.phone && <p><a href={`tel:${SITE.phone}`}>{SITE.phone}</a></p>}{SITE.email && <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>}</div>
+       <div><p className="font-semibold text-white">Events</p><ul className="mt-2 space-y-1"><li><Link href="/events">All events</Link></li>{EVENTS.map(e => <li key={e.slug}><Link href={`/events/${e.slug}`}>{e.name}</Link></li>)}</ul></div>
+-      <div><p className="font-semibold text-white">Areas</p><ul className="mt-2 space-y-1">{AREAS.map(a => <li key={a.slug}><Link href={`/areas/${a.slug}`}>DJ {a.name}</Link></li>)}<li><Link href="/areas">All service areas</Link></li></ul></div>
+-      <div><p className="font-semibold text-white">Company</p><ul className="mt-2 space-y-1"><li><Link href="/djs">DJs for hire</Link></li><li><Link href="/services">Packages</Link></li><li><Link href="/pricing">Pricing</Link></li><li><Link href="/faq">FAQ</Link></li><li><Link href="/about">About</Link></li><li><Link href="/contact">Get a quote</Link></li></ul></div>
++      <div><p className="font-semibold text-white">Areas</p><ul className="mt-2 space-y-1">{AREAS.map(a => <li key={a.slug}><Link href={`/areas/${a.slug}`}>{a.name}</Link></li>)}<li><Link href="/areas">All service areas</Link></li></ul></div>
++      <div><p className="font-semibold text-white">Company</p><ul className="mt-2 space-y-1"><li><Link href="/djs">DJs for hire</Link></li><li><Link href="/services">Services &amp; Pricing</Link></li><li><Link href="/faq">FAQ</Link></li><li><Link href="/about">About</Link></li><li><Link href="/contact">Get a quote</Link></li></ul></div>
+     </div><p className="wrap mt-8">© {new Date().getFullYear()} {SITE.name}</p></footer>
+   );
+ }
+diff --git a/components/Header.tsx b/components/Header.tsx
+index 1f4b723..d2e5102 100644
+--- a/components/Header.tsx
++++ b/components/Header.tsx
+@@ -1,7 +1,7 @@
+ import Link from "next/link";
+ import { SITE } from "@/lib/site";
+ import MobileNav from "@/components/MobileNav";
+-const NAV: [string, string][] = [["DJs", "/djs"], ["Events", "/events"], ["Services", "/services"], ["Pricing", "/pricing"], ["Areas", "/areas"], ["About", "/about"], ["Contact", "/contact"]];
++const NAV: [string, string][] = [["DJs", "/djs"], ["Events", "/events"], ["Services & Pricing", "/services"], ["Areas", "/areas"], ["About", "/about"], ["Contact", "/contact"]];
+ export default function Header() {
+   return (
+     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+diff --git a/components/MobileNav.tsx b/components/MobileNav.tsx
+index b434176..77cab18 100644
+--- a/components/MobileNav.tsx
++++ b/components/MobileNav.tsx
+@@ -8,8 +8,7 @@ const links: [string, string][] = [
+   ["Home", "/"],
+   ["DJs", "/djs"],
+   ["Events", "/events"],
+-  ["Services", "/services"],
+-  ["Pricing", "/pricing"],
++  ["Services & Pricing", "/services"],
+   ["Areas", "/areas"],
+   ["About", "/about"],
+   ["Contact", "/contact"],
+diff --git a/lib/site.ts b/lib/site.ts
+index 767454a..c93d25e 100644
+--- a/lib/site.ts
++++ b/lib/site.ts
+@@ -66,3 +66,4 @@ export const PACKAGES = [
+ {n:"Essential DJ",items:["Professional DJ","Music selection","Basic sound setup","Event-specific planning"]},
+ {n:"Premium DJ",items:["Professional DJ","Enhanced sound setup","Lighting options","Customized music planning"]},
+ {n:"Complete Event Entertainment",items:["DJ services","Premium sound","Enhanced lighting","MC services (where available)","Additional production options"]}];
++export const FOUNDER = {name:"Alex",role:"Creator of Ottawa DJ Rentals",story:["[Alex's story to confirm: how and why Ottawa DJ Rentals started.]","[Alex's background, experience and approach to events to confirm.]"]};
+diff --git a/next-env.d.ts b/next-env.d.ts
+index a419cbe..ce4e94a 100644
+--- a/next-env.d.ts
++++ b/next-env.d.ts
+@@ -1,7 +1,7 @@
+ /// <reference types="next" />
+ /// <reference types="next/image-types/global" />
+-import "./.next/dev/types/routes.d.ts";
+-import "./.next/dev/types/root-params.d.ts";
++import "./.next/types/routes.d.ts";
++import "./.next/types/root-params.d.ts";
+ 
+ // NOTE: This file should not be edited
+ // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+diff --git a/next.config.mjs b/next.config.mjs
+index 07fa03a..45de259 100644
+--- a/next.config.mjs
++++ b/next.config.mjs
+@@ -1 +1 @@
+-export default {reactStrictMode:true,allowedDevOrigins:["127.0.0.1"]}
++export default {reactStrictMode:true,allowedDevOrigins:["127.0.0.1"],async redirects(){return [{source:"/pricing",destination:"/services",permanent:true}]}}

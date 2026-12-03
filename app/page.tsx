@@ -20,8 +20,7 @@ export default function Home() {
         </div>
       </div>
     </div></section>
-    <section className="border-y border-line py-8"><ul className="wrap grid gap-4 text-sm text-white/80 md:grid-cols-5">{["Professional DJ services", "Music tailored to your event", "Flexible booking options", "Professional sound and lighting", "Personalized event planning"].map(t => <li key={t}>{t}</li>)}</ul></section>
-    <section className="sec"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label="DJ Warner portrait placeholder" className="h-96" />
+    <section className="sec border-t border-line"><div className="wrap grid items-center gap-10 md:grid-cols-2"><Ph label="DJ Warner portrait placeholder" className="h-96" />
       <div><h2 className="h2">Meet {w.name}</h2><p className="mt-4 text-white/75">{w.bio}</p><p className="mt-3 text-sm text-white/60">Genres: {w.genres}. Specialties: {w.specialties}.</p>
         <div className="mt-6 flex gap-3"><Link href="/contact" className="btn-p">Check availability</Link><Link href={`/djs/${w.slug}`} className="btn-s">View profile</Link></div></div></div></section>
     <section className="sec bg-coal"><div className="wrap"><h2 className="h2">DJ for hire in Ottawa, for every event</h2>
@@ -37,7 +36,7 @@ export default function Home() {
         </div>}
     </div></section>
     <section className="sec"><div className="wrap"><h2 className="h2">Serving Ottawa and the National Capital Region</h2><p className="mt-4 max-w-2xl text-white/70">Professional DJ services throughout Ottawa and surrounding communities.</p>
-      <div className="mt-6 flex flex-wrap gap-3">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="btn-s">DJ {a.name}</Link>)}<Link href="/areas" className="btn-s">All areas</Link></div></div></section>
+      <div className="mt-6 flex flex-wrap gap-3">{AREAS.map(a => <Link key={a.slug} href={`/areas/${a.slug}`} className="btn-s">{a.name}</Link>)}<Link href="/areas" className="btn-s">All areas</Link></div></div></section>
     <section className="sec bg-coal"><div className="wrap"><h2 className="h2">Frequently asked questions</h2><div className="mt-6"><Faq items={FAQS.slice(0, 6)} schema={false} /></div><Link href="/faq" className="mt-6 inline-block underline">See all questions</Link></div></section>
     <Cta />
   </>);

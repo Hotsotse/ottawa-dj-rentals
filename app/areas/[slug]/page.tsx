@@ -21,5 +21,5 @@ export default async function Page({ params }: Props) {
     <p className="mt-4 text-white/75">Every event includes music planning, sound setup and clear communication before the day. Request a quote with your {a.name} venue and date.</p>
     <Link href="/contact" className="btn-p mt-8">Get a free quote</Link>
     <h2 className="h2 mt-12">Popular events</h2><div className="mt-5 flex flex-wrap gap-3">{EVENTS.map(e => <Link key={e.slug} href={`/events/${e.slug}`} className="btn-s">{e.name}</Link>)}</div>
-    <h2 className="h2 mt-12">Also serving</h2><div className="mt-5 flex flex-wrap gap-3">{others.map(o => <Link key={o.slug} href={`/areas/${o.slug}`} className="btn-s">DJ {o.name}</Link>)}</div></div></section><Cta /></>);
+    <h2 className="h2 mt-12">Also serving</h2><div className="mt-5 flex flex-wrap gap-3">{others.map(o => <Link key={o.slug} href={`/areas/${o.slug}`} className="btn-s">{o.name}</Link>)}</div></div></section><Cta /></>);
 }
